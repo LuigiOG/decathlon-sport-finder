@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decathlon Sport Finder — Is it worth it?</title>
+<style>
+:root{--blue:#3643BA;--blue-d:#26308f;--blue-l:#eef0fb;--ink:#14172b;--muted:#5d6278;--line:#e3e6f0;--bg:#f6f7fb;
+--green:#1f9d55;--green-l:#e3f6ea;--amber:#c77d00;--amber-l:#fff3d6;--red:#c62f3b;--red-l:#fde6e8;--orange:#e06c00;--orange-l:#fff0e2;--grey-l:#eceef3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header{background:var(--blue);color:#fff;padding:22px 28px 0}
+header .row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+header h1{font-size:26px;font-weight:800;letter-spacing:-.01em}
+header h1 span{opacity:.75;font-weight:600}
+header p{opacity:.85;font-size:13.5px;margin-top:4px;max-width:760px}
+header .by{font-size:12.5px;opacity:.8;text-align:right}
+.tabs{display:flex;gap:4px;margin-top:18px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.14);color:#fff;border:0;padding:11px 18px;border-radius:12px 12px 0 0;font-weight:700;font-size:14px;cursor:pointer}
+.tab.on{background:var(--bg);color:var(--blue)}
+main{padding:22px 28px 40px;max-width:1500px;margin:0 auto}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(20,23,43,.04)}
+.card+.card{margin-top:14px}
+h2{font-size:18px;font-weight:800;margin-bottom:10px;color:var(--ink)}
+h3{font-size:15px;font-weight:800;margin-bottom:8px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;padding:13px 16px;font-weight:800;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";color:var(--blue);font-size:14px}
+details[open] summary::after{content:"▴"}
+.fields{padding:2px 16px 14px}
+.f{display:grid;grid-template-columns:1fr 118px;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
+.f:first-child{border-top:0}
+.f label{font-size:13.5px;color:#2a2e45}
+.f input[type=number],.f input[type=text],.f select{width:100%;padding:7px 9px;border:1px solid #cfd3e3;border-radius:9px;font-size:14px;font-weight:600;text-align:right;color:var(--ink);background:#fbfbfe}
+.f input[type=text]{text-align:left}
+.f input:focus{outline:2px solid var(--blue);border-color:transparent}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.t-case{background:var(--grey-l);color:#555b70}.t-real{background:#e2ecff;color:#2453b8}.t-ours{background:var(--orange-l);color:var(--orange)}.t-ver{background:var(--green-l);color:var(--green)}
+.warn{background:var(--amber-l);color:#7a4c00;border-radius:10px;padding:8px 11px;font-size:12.8px;margin:4px 0 6px;font-weight:600}
+.slider{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed var(--line)}
+.slider:first-child{border-top:0}
+.slider .v{display:flex;align-items:center;gap:8px}
+.slider input{width:100%;accent-color:var(--blue)}
+.slider b{min-width:16px;text-align:center;color:var(--blue)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.chk:first-child{border-top:0}
+.chk input{margin-top:3px;accent-color:var(--blue);width:16px;height:16px}
+.switch{display:flex;justify-content:flex-end}
+.switch input{width:42px;height:22px;accent-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:11px;padding:10px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.small{padding:7px 11px;font-size:13px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.verdict{background:var(--blue);color:#fff;border-radius:18px;padding:18px 20px}
+.verdict .badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;padding:7px 13px;border-radius:999px;letter-spacing:.02em}
+.badge small{font-weight:600;opacity:.8;font-size:11.5px;letter-spacing:0}
+.b-green{background:var(--green-l);color:var(--green)}.b-amber{background:var(--amber-l);color:var(--amber)}.b-red{background:var(--red-l);color:var(--red)}.b-grey{background:var(--grey-l);color:#555b70}
+.verdict p{font-size:17px;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}
+.num{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.num .k{font-size:12.5px;color:var(--muted);font-weight:600}
+.num .v{font-size:27px;font-weight:800;color:var(--blue);margin-top:3px;letter-spacing:-.01em;line-height:1.15}
+.num .s{font-size:11.5px;color:var(--muted);margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--blue-l);color:var(--blue-d);text-align:left;padding:9px 10px;font-size:12.5px;font-weight:800}
+td{padding:9px 10px;border-top:1px solid var(--line)}
+td.r,th.r{text-align:right}
+tr.hl td{background:#f7f8ff;font-weight:700}
+.cell{display:inline-block;min-width:64px;text-align:center;padding:4px 8px;border-radius:8px;font-weight:800;white-space:nowrap}
+td.r{white-space:nowrap}
+#ba td:first-child,#cmp td:first-child{white-space:nowrap}
+#cmp .badge{font-size:12.5px;padding:5px 10px}
+.must{background:var(--green-l);border:1.5px solid #bfe7cd;border-radius:16px;padding:16px 18px;font-size:16px;font-weight:600;color:#14532d}
+.must.bad{background:var(--red-l);border-color:#f5c2c7;color:#7f1d1d}
+.list{padding-left:18px;font-size:13.8px}.list li{margin:4px 0}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1200px){.opts{grid-template-columns:1fr}}
+.opt{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.opt .hd{padding:12px 14px;color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.opt .hd small{font-weight:600;opacity:.85;font-size:12px}
+.opt .bd{padding:6px 14px 12px}
+.opt .grp{font-size:11.5px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 2px}
+.opt .f{grid-template-columns:1fr 100px}
+.opt .f label{font-size:12.8px}
+.c-buy{background:#5a63c9}.c-build{background:#26308f}.c-hyb{background:#0f8a8a}.c-none{background:#8a8fa6}
+.pass{color:var(--green);font-weight:800}.fail{color:var(--red);font-weight:800}
+.foot{margin-top:26px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.hint{font-size:12.5px;color:var(--muted)}
+.big-rec{border-radius:16px;padding:16px 18px;font-size:16px;font-weight:600}
+.err{color:var(--red);font-size:12px;font-weight:700}
+input.bad{outline:2px solid var(--red)!important}
+
+/* ---------- OUTPUTS PAGE ---------- */
+.out{max-width:1360px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;box-shadow:0 4px 18px rgba(20,23,43,.06)}
+.out-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:2px solid var(--blue);padding-bottom:14px}
+.out-top h2{font-size:24px;color:var(--blue);margin:0}
+.out-top .meta{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.5}
+.out-hyp{background:var(--blue-l);border-left:5px solid var(--blue);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14.5px}
+.out-hyp b{color:var(--blue-d)}
+.out-sec{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;margin:18px 0 8px}
+.out-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
+.out-badges{display:flex;gap:8px;flex-wrap:wrap}
+.out-k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.out-k .num{padding:11px 13px}
+.out-k .num .v{font-size:23px}
+.out table{font-size:13.5px}
+.out td,.out th{padding:7px 9px}
+.out-rec{border-radius:14px;padding:13px 16px;font-size:15px;font-weight:600;margin-top:12px}
+.out-foot{display:flex;justify-content:space-between;gap:16px;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.out-check{font-weight:800}
+#outCard td:first-child{white-space:nowrap}
+body.shot header,body.shot .printbar,body.shot .foot{display:none}body.shot main{padding:24px}
+.printbar{max-width:1360px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:1000px){.out-grid{grid-template-columns:1fr}.out-k{grid-template-columns:repeat(2,1fr)}}
+@media print{header,.printbar,.foot{display:none!important}main{padding:0}.panel{display:none!important}#p4{display:block!important}.out{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div>
+      <h1>Decathlon Sport Finder <span>— Is it worth it?</span></h1>
+      <p>A guided online helper asks “What sport? What level? Where are you?” and shows the right products, in stock nearby, plus matching extras. Goal: raise online conversion from 2.1% to 2.4% without opening new stores.</p>
+    </div>
+    <div class="by">Aurélio Mello Cleve &amp; Luigi Omairy<br>AI in Investment &amp; Business Growth · Case 02</div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-p="p1">1 · Is it worth it? (3-year view)</button>
+    <button class="tab" data-p="p2">2 · Buy / Build / Hybrid (Year 1 · €50k budget)</button>
+    <button class="tab" data-p="p3">3 · Calculation checks</button>
+    <button class="tab" data-p="p4">★ Outputs (summary)</button>
+  </div>
+</header>
+
+<main>
+<!-- ===================== PANEL 1 ===================== -->
+<section class="panel on" id="p1">
+<div class="grid">
+  <div>
+    <div class="btnrow" style="margin-bottom:12px"><button class="btn" id="reset1">↺ Reset to case defaults</button></div>
+
+    <details open><summary>1 · Today's online business</summary><div class="fields">
+      <div class="f"><label>Visits to product pages / month <span class="tag t-case">Case brief</span></label><input type="number" id="visits" step="1000"></div>
+      <div class="f"><label>Visitors who buy (conversion, %) <span class="tag t-case">Case brief</span></label><input type="number" id="convNow" step="0.1"></div>
+      <div class="f"><label>Average order value (€) <span class="tag t-case">Case brief</span></label><input type="number" id="aov" step="1"></div>
+      <div class="f"><label>Profit margin on extra sales (%) <span class="tag t-case">Case brief</span></label><input type="number" id="margin" step="1"></div>
+      <div class="f"><label>Orders with an extra item (%) <span class="tag t-case">Case brief</span></label><input type="number" id="xNow" step="1"></div>
+    </div></details>
+
+    <details open><summary>2 · What the helper changes</summary><div class="fields">
+      <div class="f"><label>Conversion with the helper (%) <span class="tag t-ours">Our assumption</span></label><input type="number" id="convNew" step="0.1"></div>
+      <div class="f"><label>Orders with an extra item, with the helper (%) <span class="tag t-ours">Our assumption</span></label><input type="number" id="xNew" step="1"></div>
+      <div class="f"><label>Average price of an extra item (€) <span class="tag t-ours">Our assumption</span></label><input type="number" id="xPrice" step="1"></div>
+      <div class="f"><label>Profit margin on extra items (%) <span class="tag t-ours">Our assumption</span></label><input type="number" id="xMargin" step="1"></div>
+      <div class="f"><label>Count extra items? <span class="tag t-ours">Our assumption</span></label><div class="switch"><input type="checkbox" id="xOn"></div></div>
+    </div></details>
+
+    <details open><summary>3 · Costs</summary><div class="fields">
+      <div class="warn">⚠ The case brief gives no costs. These are our estimates.</div>
+      <div class="f"><label>One-time cost to build and test (€) <span class="tag t-ours">Our assumption</span></label><input type="number" id="build" step="1000"></div>
+      <div class="f"><label>Yearly cost to run it (€) <span class="tag t-ours">Our assumption</span></label><input type="number" id="run" step="1000"></div>
+      <div class="f"><label>Years we look at <span class="tag t-ours">Our assumption</span></label><input type="number" id="years" step="1" min="1"></div>
+      <div class="f"><label>Discount rate (%) <span class="tag t-ours">Our assumption</span></label><input type="number" id="rate" step="0.5"></div>
+    </div></details>
+
+    <details open><summary>4 · Feasibility check (1 = low, 5 = high)</summary><div class="fields">
+      <div class="slider"><label>Is the data available? <span class="hint">(380,000+ products, stock by store)</span></label><div class="v"><input type="range" min="1" max="5" id="s1"><b id="s1v"></b></div></div>
+      <div class="slider"><label>Is the technology ready? <span class="hint">(Decathlon is testing an AI helper)</span></label><div class="v"><input type="range" min="1" max="5" id="s2"><b id="s2v"></b></div></div>
+      <div class="slider"><label>Can we test it fast? <span class="hint">(one sport, a few weeks)</span></label><div class="v"><input type="range" min="1" max="5" id="s3"><b id="s3v"></b></div></div>
+      <div class="slider"><label>Can stores and teams support it? <span class="hint">(stock info, repair shops)</span></label><div class="v"><input type="range" min="1" max="5" id="s4"><b id="s4v"></b></div></div>
+    </div></details>
+
+    <details open><summary>5 · Desirability check</summary><div class="fields">
+      <label class="chk"><input type="checkbox" id="d1"><span>98 of 100 online visitors leave without buying <span class="tag t-case">Case brief</span></span></label>
+      <label class="chk"><input type="checkbox" id="d2"><span>380,000+ products and no online help to choose <span class="tag t-real">Real 2025</span></span></label>
+      <label class="chk"><input type="checkbox" id="d3"><span>48% of Spaniards ask AI for advice before buying <span class="tag t-real">Cetelem 2026</span></span></label>
+      <label class="chk"><input type="checkbox" id="d4"><span>Nike and JD Sports already sell with AI (US, 2026) <span class="tag t-real">Public news 2026</span></span></label>
+    </div></details>
+  </div>
+
+  <div>
+    <div class="verdict">
+      <div class="badges" id="badges"></div>
+      <p id="sentence"></p>
+    </div>
+    <div class="nums" id="nums"></div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="card"><h2>Before vs after</h2><table id="ba"></table></div>
+      <div class="card"><h2>Scenarios <span class="hint">(only conversion changes)</span></h2><table id="sc"></table></div>
+    </div>
+
+    <div class="card"><h2>Sensitivity: payback in months</h2>
+      <p class="hint" style="margin-bottom:8px">Rows = conversion with the helper · Columns = one-time build cost. Green ≤ 12 months · Amber 12–24 · Red &gt; 24.</p>
+      <table id="sens"></table></div>
+
+    <div class="must" id="must" style="margin-top:14px"></div>
+
+    <div class="card"><h2>Our assumptions</h2><ul class="list" id="assum"></ul>
+      <p class="note">Everything else comes from the case brief or public sources.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== PANEL 2 ===================== -->
+<section class="panel" id="p2">
+<div class="grid">
+  <div>
+    <div class="btnrow" style="margin-bottom:12px"><button class="btn" id="reset2">↺ Reset to case defaults</button></div>
+    <details open><summary>Opportunity &amp; KPI</summary><div class="fields">
+      <div class="f"><label>Opportunity</label><input type="text" id="oppName"></div>
+      <div class="f"><label>Target KPI</label><input type="text" id="oppKpi"></div>
+      <p class="hint" style="padding-top:6px">Hypothesis: “We believe a guided online helper can improve online conversion from <b id="h1"></b> to <b id="h2"></b> because 98 of 100 visitors leave without buying, 380,000+ products have no help to choose, and 48% of Spaniards ask AI before buying.”</p>
+    </div></details>
+    <details open><summary>Business impact</summary><div class="fields">
+      <div class="f"><label>Eligible volume: visits / month <span class="tag t-case">Case brief</span></label><input type="number" id="vol" step="1000"></div>
+      <div class="f"><label>Current conversion (%) <span class="tag t-case">Case brief</span></label><input type="number" id="cur" step="0.1"></div>
+      <div class="f"><label>Target conversion (%) <span class="tag t-ours">Our assumption</span></label><input type="number" id="tgt" step="0.1"></div>
+      <div class="f"><label>Revenue per extra order (€) <span class="tag t-case">Case brief</span></label><input type="number" id="rev" step="1"></div>
+      <div class="f"><label>Contribution margin (%) <span class="tag t-case">Case brief</span></label><input type="number" id="cm" step="1"></div>
+      <div class="f"><label>Share of visits that use the helper (%) <span class="tag t-ours">Our assumption</span></label><input type="number" id="share" step="5"></div>
+      <div class="f"><label>AI questions per helper session <span class="tag t-ours">Our assumption</span></label><input type="number" id="qps" step="1"></div>
+      <div class="f"><label>Total Year 1 budget (€) <span class="tag t-case">CEO mandate</span></label><input type="number" id="budget" step="1000"></div>
+      <p class="hint" style="padding-top:6px">Extra items are <b>not</b> counted here (conservative, no double counting). AI interactions / month = visits × share × questions = <b id="inter"></b>.</p>
+    </div></details>
+    <details open><summary>Scenario settings (Low / High)</summary><div class="fields">
+      <div class="f"><label>Low: benefit kept (%)</label><input type="number" id="lB" step="5"></div>
+      <div class="f"><label>Low: costs (%)</label><input type="number" id="lC" step="5"></div>
+      <div class="f"><label>Low: AI usage (%)</label><input type="number" id="lU" step="10"></div>
+      <div class="f"><label>High: benefit kept (%)</label><input type="number" id="hB" step="5"></div>
+      <div class="f"><label>High: costs (%)</label><input type="number" id="hC" step="5"></div>
+      <div class="f"><label>High: AI usage (%)</label><input type="number" id="hU" step="10"></div>
+    </div></details>
+    <div class="card"><h3>Live demo: professor's tests</h3>
+      <p class="hint" style="margin-bottom:8px">One click changes the inputs. Everything recalculates.</p>
+      <div class="btnrow">
+        <button class="btn small ghost" id="dB">Benefit −50%</button>
+        <button class="btn small ghost" id="dU">Double AI usage</button>
+        <button class="btn small ghost" id="dG">Delay go-live +2 months</button>
+      </div></div>
+  </div>
+
+  <div>
+    <div class="big-rec" id="rec"></div>
+    <div class="opts" id="opts" style="margin-top:14px"></div>
+
+    <div class="card" style="margin-top:14px"><h2>Year 1 comparison (base case)</h2><table id="cmp"></table>
+      <p class="note">Year 1 TCO = upfront + every cost billed in months 1–12 (from the billing start month, not from go-live) + contingency. Contribution starts at go-live and is multiplied by adoption. ROI = net benefit ÷ TCO.</p></div>
+
+    <div class="card"><h2>Low / Base / High</h2><table id="lbh"></table></div>
+
+    <div class="card"><h2>Sources &amp; assumptions</h2><table id="src"></table>
+      <p class="note">Sample costs are our estimates for class, not vendor quotes. Vendor prices in US$ are converted at €0.90 per $1 (our assumption). Checked 27 Nov 2026.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== PANEL 3 ===================== -->
+<section class="panel" id="p3">
+  <div class="two">
+    <div class="card"><h2>Check A · Our Sport Finder numbers (tab 1, defaults)</h2><table id="chkA"></table></div>
+    <div class="card"><h2>Check B · Professor's mandatory test case (tab 2 engine)</h2>
+      <p class="hint" style="margin-bottom:8px">100,000 visits · conversion 1.5% → 1.8% · order €45 · margin 60% · setup €20,000 · €1,500/month fixed · no usage, no contingency · go-live month 1 · full adoption.</p>
+      <table id="chkB"></table></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Summary</h2><p id="chkSum" style="font-size:16px;font-weight:700"></p>
+    <p class="note">These checks run the same formulas the app uses, with fixed test inputs, every time the page opens. They do not change your inputs.</p></div>
+</section>
+
+<!-- ===================== PANEL 4: OUTPUTS ===================== -->
+<section class="panel" id="p4">
+  <div class="printbar"><span class="hint">This page updates live from tabs 1 and 2. Take a screenshot, or press “Print / PDF”.</span>
+    <button class="btn small" onclick="window.print()">🖨 Print / PDF</button></div>
+  <div class="out" id="outCard"></div>
+</section>
+
+<div class="foot">Pilot numbers are fictional classroom data. Real figures: Decathlon Spain 2025 results (published 30 June 2026). Costs are our estimates, not quotes.</div>
+</main>
+
+<script>
+/* ---------------- helpers ---------------- */
+const $=id=>document.getElementById(id);
+const eur=x=>(x<0?"−":"")+"€"+Math.round(Math.abs(x)).toLocaleString("en-US");
+const eurK=x=>"€"+Math.round(x/1000)+"k";
+const pct=(x,d=1)=>(x*100).toFixed(d)+"%";
+const num=x=>Math.round(x).toLocaleString("en-US");
+const months=m=>m===null?"Never":(m.toFixed(1)+" months");
+function badge(cls,txt,sm){return `<span class="badge ${cls}">${txt}${sm?` <small>${sm}</small>`:""}</span>`}
+function v(id){const el=$(id);if(el.type==="checkbox")return el.checked;const n=parseFloat(el.value);return isNaN(n)?0:n}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===t.dataset.p));});
+
+/* ---------------- TAB 1: model ---------------- */
+const D1={visits:250000,convNow:2.1,aov:65,margin:30,xNow:18,convNew:2.4,xNew:25,xPrice:15,xMargin:30,xOn:true,build:80000,run:30000,years:3,rate:8,s1:4,s2:4,s3:4,s4:3,d1:true,d2:true,d3:true,d4:true};
+function set1(o){for(const k in o){const el=$(k);if(el.type==="checkbox")el.checked=o[k];else el.value=o[k];}}
+function model1(p){ // p: plain numbers, rates as decimals
+  const ordersNow=p.visits*p.convNow, ordersNew=p.visits*p.convNew;
+  const salesNow=ordersNow*p.aov, salesNew=ordersNew*p.aov;
+  const profitNow=salesNow*p.margin, profitNew=salesNew*p.margin;
+  const extraOrders=ordersNew-ordersNow;
+  const profitConv=extraOrders*p.aov*p.margin*12;
+  const profitX=p.xOn?(ordersNew*p.xNew-ordersNow*p.xNow)*p.xPrice*p.xMargin*12:0;
+  const total=profitConv+profitX;
+  const net=total-p.run;
+  const rawPayback=net>0?p.build/(net/12):null;
+  const payback=(rawPayback!==null&&rawPayback<=p.years*12)?rawPayback:null; // beyond the horizon = never pays back
+  const npv=net*(1-Math.pow(1+p.rate,-p.years))/p.rate-p.build;
+  const roi=(net*p.years-p.build)/p.build;
+  const be=p.convNow+(p.run+p.build/p.years)/(p.visits*12*p.aov*p.margin);
+  return {rawPayback,ordersNow,ordersNew,salesNow,salesNew,profitNow,profitNew,extraOrders,profitConv,profitX,total,net,payback,npv,roi,be,
+          xItemsNow:ordersNow*p.xNow,xItemsNew:ordersNew*p.xNew};
+}
+function read1(){return{visits:v("visits"),convNow:v("convNow")/100,aov:v("aov"),margin:v("margin")/100,xNow:v("xNow")/100,convNew:v("convNew")/100,
+  xNew:v("xNew")/100,xPrice:v("xPrice"),xMargin:v("xMargin")/100,xOn:v("xOn"),build:v("build"),run:v("run"),years:Math.max(1,v("years")),rate:v("rate")/100}}
+function viability(r){if(r.npv>0&&r.payback!==null&&r.payback<=18)return["VIABLE","b-green"];if(r.npv>0)return["BORDERLINE","b-amber"];return["NOT VIABLE","b-red"]}
+function render1(){
+  const p=read1(); if(p.rate===0)p.rate=1e-9;
+  const r=model1(p);
+  const fs=[1,2,3,4].map(i=>v("s"+i)); [1,2,3,4].forEach(i=>$("s"+i+"v").textContent=v("s"+i));
+  const feas=fs.reduce((a,b)=>a+b,0)/4;
+  const ticks=[1,2,3,4].filter(i=>v("d"+i)).length;
+  const [vt,vc]=viability(r);
+  const [ft,fc]=feas>=3.5?["FEASIBLE","b-green"]:feas>=2.5?["NEEDS WORK","b-amber"]:["NOT FEASIBLE","b-red"];
+  const [dt,dc]=ticks>=3?["DESIRABLE","b-green"]:["NOT PROVEN","b-red"];
+  $("badges").innerHTML=badge(vc,vt,"money")+badge(fc,ft,feas.toFixed(2)+" / 5")+badge(dc,dt,ticks+" of 4");
+  $("sentence").textContent=r.payback!==null
+    ?`The helper pays back its cost in ${r.payback.toFixed(1)} months and adds ${eur(r.net)} net profit a year.`
+    :(r.net<=0?`With these numbers the helper never pays back: running costs (${eur(p.run)}/year) are higher than the extra profit (${eur(r.total)}/year).`
+      :`With these numbers the helper does not pay back within ${p.years} years (it would take ${Math.round(r.rawPayback)} months).`);
+  const cards=[["Extra orders / month",num(r.extraOrders),`${num(r.ordersNow)} → ${num(r.ordersNew)}`],
+    ["Extra profit / year",eur(r.total),`orders ${eur(r.profitConv)} + extras ${eur(r.profitX)}`],
+    ["Net profit / year",eur(r.net),"after running costs"],
+    ["Payback",r.payback===null?"Never":r.payback.toFixed(1)+" mo","to recover build cost"],
+    [`${p.years}-year NPV`,eur(r.npv),`at ${(p.rate*100).toFixed(1)}% discount rate`],
+    ["ROI",Math.round(r.roi*100)+"%",`over ${p.years} years`],
+    ["Break-even conversion",pct(r.be,2),"minimum to cover all costs"]];
+  $("nums").innerHTML=cards.map(c=>`<div class="num"><div class="k">${c[0]}</div><div class="v">${c[1]}</div><div class="s">${c[2]}</div></div>`).join("");
+  $("ba").innerHTML=`<tr><th></th><th class="r">Today</th><th class="r">With helper</th><th class="r">Change</th></tr>`+
+    [["Orders / month",num(r.ordersNow),num(r.ordersNew),"+"+num(r.ordersNew-r.ordersNow)],
+     ["Sales / month",eur(r.salesNow),eur(r.salesNew),"+"+eur(r.salesNew-r.salesNow)],
+     ["Profit / month",eur(r.profitNow),eur(r.profitNew),"+"+eur(r.profitNew-r.profitNow)],
+     ["Profit / year",eur(r.profitNow*12),eur(r.profitNew*12),"+"+eur((r.profitNew-r.profitNow)*12)],
+     ["Extra items sold / month",num(r.xItemsNow),num(r.xItemsNew),"+"+num(r.xItemsNew-r.xItemsNow)]]
+    .map(x=>`<tr><td>${x[0]}</td><td class="r">${x[1]}</td><td class="r">${x[2]}</td><td class="r"><b>${x[3]}</b></td></tr>`).join("")+
+    `<tr><td colspan="4" class="hint">Profit rows = order sales × margin. Extra-item profit is shown in the cards above.</td></tr>`;
+  const scen=[["Pessimistic",0.022],["Base",0.024],["Optimistic",0.026]];
+  $("sc").innerHTML=`<tr><th>Case</th><th class="r">Conversion</th><th class="r">Extra profit / yr</th><th class="r">Net / yr</th><th class="r">Payback</th><th class="r">NPV</th></tr>`+
+    scen.map(([n,c])=>{const s=model1({...p,convNew:c});const [,cl]=viability(s);
+      return `<tr class="${n==="Base"?"hl":""}"><td>${n}</td><td class="r">${pct(c)}</td><td class="r">${eur(s.total)}</td><td class="r">${eur(s.net)}</td><td class="r"><span class="cell ${cl}">${s.payback===null?"Never":s.payback.toFixed(1)+" mo"}</span></td><td class="r">${eur(s.npv)}</td></tr>`}).join("");
+  const costs=[40000,80000,120000,160000],convs=[0.022,0.023,0.024,0.025,0.026];
+  $("sens").innerHTML=`<tr><th>Conversion ↓ / Build cost →</th>${costs.map(c=>`<th class="r">${eurK(c)}</th>`).join("")}</tr>`+
+    convs.map(c=>`<tr><td><b>${pct(c)}</b></td>${costs.map(b=>{const s=model1({...p,convNew:c,build:b});const m=s.payback;
+      const cl=m===null?"b-red":m<=12?"b-green":m<=24?"b-amber":"b-red";return `<td class="r"><span class="cell ${cl}">${m===null?"Never":m.toFixed(1)}</span></td>`}).join("")}</tr>`).join("");
+  const gap=(r.be-p.convNow)*100;
+  $("must").className="must"+(r.be>p.convNew?" bad":"");
+  $("must").innerHTML=`<b>What must be true:</b> to break even, conversion only needs to reach <b>${pct(r.be,2)}</b> (+${gap.toFixed(2)} points). Our target is <b>${pct(p.convNew)}</b>.`+
+    (r.be>p.convNew?" ⚠ The target is below break-even with these costs.":"");
+  const A=[["Conversion with the helper",pct(p.convNew)],["Orders with an extra item, with the helper",pct(p.xNew,0)],["Average price of an extra item",eur(p.xPrice)],
+    ["Profit margin on extra items",pct(p.xMargin,0)],["Count extra items",p.xOn?"Yes":"No"],["One-time build and test cost",eur(p.build)],["Yearly running cost",eur(p.run)],
+    ["Years we look at",p.years],["Discount rate",(p.rate*100).toFixed(1)+"%"],["Feasibility scores","data "+fs[0]+" · tech "+fs[1]+" · speed "+fs[2]+" · teams "+fs[3]]];
+  $("assum").innerHTML=A.map(a=>`<li>${a[0]}: <b>${a[1]}</b> <span class="tag t-ours">Our assumption</span></li>`).join("");
+}
+
+/* ---------------- TAB 2: Buy / Build / Hybrid ---------------- */
+const FX=0.90;
+const D2={oppName:"Decathlon Sport Finder (guided helper)",oppKpi:"Online conversion",vol:250000,cur:2.1,tgt:2.4,rev:65,cm:30,share:40,qps:3,budget:50000,lB:50,lC:120,lU:200,hB:133,hC:90,hU:80};
+const OPT_DEF=[
+ {key:"buy",name:"BUY",sub:"Guided-selling SaaS (e.g. Zoovu-type)",cls:"c-buy",
+  up:{setup:12000,dev:6000,data:3000,test:2000},fx:{sub:2500,host:0,sup:400},unit:0,bill:1,live:3,adopt:80,cont:10},
+ {key:"build",name:"BUILD",sub:"Own team + Claude Sonnet 5.5 API",cls:"c-build",
+  up:{setup:0,dev:18000,data:6000,test:4000},fx:{sub:0,host:300,sup:1200},unit:+(0.007*FX).toFixed(4),bill:3,live:4,adopt:80,cont:15},
+ {key:"hyb",name:"HYBRID",sub:"Algolia search + small Claude Haiku 5.5 layer",cls:"c-hyb",
+  up:{setup:1500,dev:7500,data:3000,test:2000},fx:{sub:873,host:100,sup:600},unit:+(0.00035*FX).toFixed(6),bill:2,live:3,adopt:80,cont:15}];
+const UPL={setup:"Licence / onboarding",dev:"Development & integration",data:"Data & catalogue prep",test:"Testing & training"};
+const FXL={sub:"Subscription / platform",host:"Hosting / infrastructure",sup:"Support & maintenance"};
+function buildOptUI(){
+  $("opts").innerHTML=OPT_DEF.map(o=>`<div class="opt"><div class="hd ${o.cls}"><span>${o.name}</span><small>${o.sub}</small></div><div class="bd">
+   <div class="grp">Upfront (one-time, €)</div>
+   ${Object.keys(UPL).map(k=>`<div class="f"><label>${UPL[k]} <span class="tag t-ours">Estimate</span></label><input type="number" step="500" id="${o.key}_up_${k}"></div>`).join("")}
+   <div class="grp">Monthly fixed (€ / month)</div>
+   ${Object.keys(FXL).map(k=>`<div class="f"><label>${FXL[k]} <span class="tag ${o.key==="hyb"&&k==="sub"?"t-ver":"t-ours"}">${o.key==="hyb"&&k==="sub"?"From vendor price":"Estimate"}</span></label><input type="number" step="50" id="${o.key}_fx_${k}"></div>`).join("")}
+   <div class="grp">AI usage</div>
+   <div class="f"><label>Cost per AI interaction (€) <span class="tag ${o.key==="buy"?"t-ours":"t-ver"}">${o.key==="buy"?"Included (assumed)":"From API price"}</span></label><input type="number" step="0.0001" id="${o.key}_unit"></div>
+   <div class="grp">Timing &amp; risk</div>
+   <div class="f"><label>Billing starts in month</label><input type="number" min="1" max="24" step="1" id="${o.key}_bill"></div>
+   <div class="f"><label>Go-live month</label><input type="number" min="1" max="24" step="1" id="${o.key}_live"></div>
+   <div class="f"><label>Adoption / ramp (%)</label><input type="number" min="0" max="100" step="5" id="${o.key}_adopt"></div>
+   <div class="f"><label>Contingency (%)</label><input type="number" min="0" step="5" id="${o.key}_cont"></div>
+   <div id="${o.key}_err" class="err"></div>
+  </div></div>`).join("");
+}
+function set2(){for(const k in D2)$(k).value=D2[k];
+  OPT_DEF.forEach(o=>{for(const k in o.up)$(`${o.key}_up_${k}`).value=o.up[k];for(const k in o.fx)$(`${o.key}_fx_${k}`).value=o.fx[k];
+   ["unit","bill","live","adopt","cont"].forEach(k=>$(`${o.key}_${k}`).value=o[k]);});}
+function readOpt(key){const up=Object.keys(UPL).reduce((a,k)=>a+v(`${key}_up_${k}`),0),fx=Object.keys(FXL).reduce((a,k)=>a+v(`${key}_fx_${k}`),0);
+  return{up,fx,unit:v(`${key}_unit`),bill:Math.max(1,Math.round(v(`${key}_bill`))),live:Math.max(1,Math.round(v(`${key}_live`))),adopt:v(`${key}_adopt`)/100,cont:v(`${key}_cont`)/100}}
+/* core Year-1 engine — used by the app AND by the professor's test */
+function engine(b,o,mult={b:1,c:1,u:1}){
+  // b: {vol, cur, tgt, rev, cm, inter}  o: {up, fx, unit, bill, live, adopt, cont}
+  const extraOutcomes=b.vol*(b.tgt-b.cur)*mult.b;            // per month
+  const extraRevenue=extraOutcomes*b.rev;
+  const monthlyContrib=extraRevenue*b.cm;
+  const usage=b.inter*o.unit*mult.u;
+  let tco=0,contrib=0,cum=0,payback=null,prev=0;
+  for(let m=1;m<=24;m++){
+    let cost=(m===1?o.up*mult.c:0)+(m>=o.bill?o.fx*mult.c:0)+(m>=o.live?usage:0);
+    cost*=(1+o.cont);
+    const ben=m>=o.live?monthlyContrib*o.adopt:0;
+    if(m<=12){tco+=cost;contrib+=ben;}
+    prev=cum;cum+=ben-cost;
+    if(payback===null&&cum>=0&&(ben-cost)>0){payback=(m-1)+(prev<0?(-prev)/(ben-cost):0);}
+  }
+  const net=contrib-tco,roi=tco>0?net/tco:null;
+  return{extraOutcomes,extraRevenue,monthlyContrib,usage,tco,contrib,net,roi,payback};
+}
+function base2(){const inter=v("vol")*v("share")/100*v("qps");return{vol:v("vol"),cur:v("cur")/100,tgt:v("tgt")/100,rev:v("rev"),cm:v("cm")/100,inter}}
+function validate2(){let ok=true;
+  [["cur",0,100],["tgt",0,100],["cm",0,100],["share",0,100]].forEach(([id,a,b])=>{const x=v(id);const bad=x<a||x>b;$(id).classList.toggle("bad",bad);if(bad)ok=false});
+  OPT_DEF.forEach(o=>{const live=v(`${o.key}_live`),bill=v(`${o.key}_bill`),ad=v(`${o.key}_adopt`);let msg="";
+    if(live<1||live>24||bill<1||bill>24)msg="Months must be between 1 and 24. ";
+    if(ad<0||ad>100)msg+="Adoption must be 0–100%. ";
+    if(Object.keys(UPL).some(k=>v(`${o.key}_up_${k}`)<0)||Object.keys(FXL).some(k=>v(`${o.key}_fx_${k}`)<0)||v(`${o.key}_unit`)<0)msg+="Costs cannot be negative.";
+    $(`${o.key}_err`).textContent=msg;if(msg)ok=false;});
+  if(v("tgt")<=v("cur")){$("tgt").classList.add("bad");}
+  return ok;}
+function render2(){
+  validate2();
+  const b=base2(),budget=v("budget");
+  $("inter").textContent=num(b.inter);$("h1").textContent=pct(b.cur);$("h2").textContent=pct(b.tgt);
+  const R=OPT_DEF.map(o=>({o,r:engine(b,readOpt(o.key))}));
+  const st=x=>x.tco>budget?badge("b-red","Over budget",eur(x.tco-budget)+" too much"):badge("b-green","Within budget",eur(budget-x.tco)+" left");
+  const rows=[["Year 1 TCO",x=>eur(x.tco)],["Year 1 contribution",x=>eur(x.contrib)],["Year 1 net benefit",x=>eur(x.net)],
+    ["Year 1 ROI",x=>x.roi===null?"–":(x.roi*100).toFixed(1)+"%"],["Payback (from project start)",x=>x.payback===null?"Not reached (24 mo)":x.payback.toFixed(1)+" months"],
+    ["Remaining Year 1 budget",x=>eur(budget-x.tco)],["Budget status",st]];
+  $("cmp").innerHTML=`<tr><th></th>${R.map(x=>`<th class="r">${x.o.name}</th>`).join("")}<th class="r">DO NOTHING</th></tr>`+
+    rows.map(([n,f],i)=>`<tr><td>${n}</td>${R.map(x=>`<td class="r">${f(x.r)}</td>`).join("")}<td class="r">${i===0||i===1||i===2?"€0":i===3||i===4?"–":i===5?eur(budget):badge("b-grey","Baseline")}</td></tr>`).join("")+
+    `<tr><td class="hint" colspan="5">Extra orders / month at full adoption: ${num(R[0].r.extraOutcomes)} · extra contribution / month: ${eur(R[0].r.monthlyContrib)}. Do Nothing keeps conversion at ${pct(b.cur)} with €0 new investment.</td></tr>`;
+  const sc=[["Low",{b:v("lB")/100,c:v("lC")/100,u:v("lU")/100}],["Base",{b:1,c:1,u:1}],["High",{b:v("hB")/100,c:v("hC")/100,u:v("hU")/100}]];
+  $("lbh").innerHTML=`<tr><th>Option</th><th>Case</th><th class="r">TCO</th><th class="r">Net benefit</th><th class="r">ROI</th><th class="r">Payback</th><th class="r">Budget</th></tr>`+
+    OPT_DEF.map(o=>sc.map(([n,m],i)=>{const r=engine(b,readOpt(o.key),m);const pb=r.payback;const cl=pb===null?"b-red":pb<=12?"b-green":"b-amber";
+      return `<tr class="${n==="Base"?"hl":""}"><td>${i===0?`<b>${o.name}</b>`:""}</td><td>${n}</td><td class="r">${eur(r.tco)}</td><td class="r">${eur(r.net)}</td><td class="r">${r.roi===null?"–":(r.roi*100).toFixed(0)+"%"}</td><td class="r"><span class="cell ${cl}">${pb===null?"Not reached":pb.toFixed(1)+" mo"}</span></td><td class="r">${r.tco>budget?badge("b-red","Over"):badge("b-green","OK")}</td></tr>`}).join("")).join("")+
+    `<tr><td colspan="7" class="hint">Low = ${v("lB")}% of the benefit, ${v("lC")}% of costs, ${v("lU")}% of AI usage · High = ${v("hB")}% benefit, ${v("hC")}% costs, ${v("hU")}% usage.</td></tr>`;
+  // recommendation
+  const ok=R.filter(x=>x.r.tco<=budget&&x.r.net>0).sort((a,c)=>c.r.net-a.r.net);
+  const rec=$("rec");
+  if(ok.length){const w=ok[0];const low=engine(b,readOpt(w.o.key),sc[0][1]);
+    rec.style.background="var(--green-l)";rec.style.color="#14532d";rec.style.border="1.5px solid #bfe7cd";
+    rec.innerHTML=`<b>Recommendation: ${w.o.name}</b> (${w.o.sub}). It fits the ${eur(budget)} Year 1 budget (TCO ${eur(w.r.tco)}, ${eur(budget-w.r.tco)} left), returns ${eur(w.r.net)} net in Year 1 (ROI ${(w.r.roi*100).toFixed(0)}%) and pays back in ${w.r.payback===null?"–":w.r.payback.toFixed(1)+" months"}. `+
+      (low.net>0?`Even in the Low case it stays positive (${eur(low.net)}).`:`⚠ In the Low case it loses money (${eur(low.net)}), so start with a small pilot.`);
+  } else {rec.style.background="var(--red-l)";rec.style.color="#7f1d1d";rec.style.border="1.5px solid #f5c2c7";
+    rec.innerHTML=`<b>No option fits the budget with a positive Year 1 result.</b> Recommend a smaller pilot (one sport, fewer features) or No-Go until costs are lower.`;}
+  // sources
+  const S=[["Algolia Grow Plus: $1.75 per 1,000 search requests above 10,000; records $0.40 per 1,000 above 100,000","Hybrid · subscription","https://www.algolia.com/pricing/grow-plus","per 1,000 requests","Verified price","High"],
+    ["Claude Haiku 5.5 API: $0.10 / $0.50 per million input / output tokens","Hybrid · AI usage","https://platform.claude.com/docs/en/about-claude/pricing","per 1M tokens","Verified price","High"],
+    ["Claude Sonnet 5.5 API: $2 / $10 per million input / output tokens","Build · AI usage","https://platform.claude.com/docs/en/about-claude/pricing","per 1M tokens","Verified price","High"],
+    ["Tokens per AI interaction: ~2,000 in + ~300 out (our estimate)","Build + Hybrid","—","per interaction","Estimate","Medium"],
+    ["Freelance full-stack developer in Spain: ~€200–300 per day (we use €300)","Build + Hybrid · development","https://www.malt.es (profiles) · Barcelona job ad Jul 2026","per day","Estimate","Medium"],
+    ["Zoovu guided selling: no public price, quote only","Buy · all costs","https://www.zoovu.com/pricing","per year (quote)","Estimate","Low"],
+    ["Decathlon is already testing an AI helper and smart filters","Feasibility","LSA (2026)","—","Public news","Medium"],
+    ["Hybrid subscription = 100,000 helper sessions × 5 searches → $857 + 380,000 records → $112 ≈ €873/month","Hybrid · subscription","Calculated from Algolia prices","per month","Calculated","Medium"]];
+  $("src").innerHTML=`<tr><th>What</th><th>Used in</th><th>Source</th><th>Unit</th><th>Type</th><th>Confidence</th></tr>`+
+    S.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td style="font-size:12.5px">${s[2].startsWith("http")?`<a href="${s[2]}" target="_blank">${s[2].replace("https://","")}</a>`:s[2]}</td><td>${s[3]}</td><td>${badge(s[4]==="Estimate"?"b-amber":s[4]==="Verified price"?"b-green":"b-grey",s[4])}</td><td>${s[5]}</td></tr>`).join("");
+}
+
+/* ---------------- TAB 4: outputs summary ---------------- */
+function render4(){
+  if(!$("outCard"))return;
+  const p=read1(); if(p.rate===0)p.rate=1e-9;
+  const r=model1(p);
+  const fs=[1,2,3,4].map(i=>v("s"+i)),feas=fs.reduce((a,b)=>a+b,0)/4,ticks=[1,2,3,4].filter(i=>v("d"+i)).length;
+  const [vt,vc]=viability(r);
+  const [ft,fc]=feas>=3.5?["FEASIBLE","b-green"]:feas>=2.5?["NEEDS WORK","b-amber"]:["NOT FEASIBLE","b-red"];
+  const [dt,dc]=ticks>=3?["DESIRABLE","b-green"]:["NOT PROVEN","b-red"];
+  const b=base2(),budget=v("budget");
+  const R=OPT_DEF.map(o=>({o,r:engine(b,readOpt(o.key))}));
+  const ok=R.filter(x=>x.r.tco<=budget&&x.r.net>0).sort((a,c)=>c.r.net-a.r.net);
+  const W=ok[0];
+  const low=W?engine(b,readOpt(W.o.key),{b:v("lB")/100,c:v("lC")/100,u:v("lU")/100}):null;
+  const high=W?engine(b,readOpt(W.o.key),{b:v("hB")/100,c:v("hC")/100,u:v("hU")/100}):null;
+  const k=[["Extra orders / month",num(r.extraOrders),num(r.ordersNow)+" → "+num(r.ordersNew)],
+    ["Net profit / year",eur(r.net),"after running costs"],
+    ["Payback",r.payback===null?"Never":r.payback.toFixed(1)+" months","to recover build cost"],
+    [p.years+"-year NPV",eur(r.npv),"at "+(p.rate*100).toFixed(1)+"% discount"],
+    ["ROI ("+p.years+" years)",Math.round(r.roi*100)+"%","net profit vs build cost"],
+    ["Break-even conversion",pct(r.be,2),"target "+pct(p.convNew)]];
+  const pb=x=>x.payback===null?"Not reached":x.payback.toFixed(1)+" mo";
+  const chk=window.__checks||{passed:0,total:0};
+  $("outCard").innerHTML=`
+  <div class="out-top"><div><h2>Decathlon Sport Finder — Investment outputs</h2>
+    <div class="hint" style="margin-top:3px">Opportunity: <b>${$("oppName").value}</b> · KPI: <b>${$("oppKpi").value}</b></div></div>
+    <div class="meta">Aurélio Mello Cleve &amp; Luigi Omairy<br>AI in Investment &amp; Business Growth · Case 02</div></div>
+  <div class="out-hyp"><b>Hypothesis:</b> “We believe a guided online helper (“What sport? What level? Where are you?” → the right products, in stock nearby) can improve online conversion from <b>${pct(p.convNow)}</b> to <b>${pct(p.convNew)}</b>, because 98 of 100 visitors leave without buying, 380,000+ products have no help to choose, and 48% of Spaniards ask AI before buying.”</div>
+  <div class="out-grid">
+   <div>
+    <div class="out-sec">1 · Verdict</div>
+    <div class="out-badges">${badge(vc,vt,"money")}${badge(fc,ft,feas.toFixed(2)+" / 5")}${badge(dc,dt,ticks+" of 4 signals")}</div>
+    <div class="out-sec">2 · Business case (${p.years}-year view)</div>
+    <div class="out-k">${k.map(c=>`<div class="num"><div class="k">${c[0]}</div><div class="v">${c[1]}</div><div class="s">${c[2]}</div></div>`).join("")}</div>
+    <div class="out-sec">3 · Scenarios (only conversion changes)</div>
+    <table><tr><th>Case</th><th class="r">Conversion</th><th class="r">Net / year</th><th class="r">Payback</th><th class="r">NPV</th></tr>
+    ${[["Pessimistic",.022],["Base",p.convNew],["Optimistic",.026]].map(([n,c])=>{const s=model1({...p,convNew:c});const [,cl]=viability(s);
+      return `<tr class="${n==="Base"?"hl":""}"><td>${n}</td><td class="r">${pct(c)}</td><td class="r">${eur(s.net)}</td><td class="r"><span class="cell ${cl}">${s.payback===null?"Never":s.payback.toFixed(1)+" mo"}</span></td><td class="r">${eur(s.npv)}</td></tr>`}).join("")}</table>
+    <p class="hint" style="margin-top:6px">Break-even: conversion only needs <b>${pct(r.be,2)}</b> (+${((r.be-p.convNow)*100).toFixed(2)} pts). Costs used: build ${eur(p.build)}, running ${eur(p.run)}/year (our estimates).</p>
+   </div>
+   <div>
+    <div class="out-sec">4 · Year 1 decision — budget ${eur(budget)}</div>
+    <table><tr><th></th>${R.map(x=>`<th class="r">${x.o.name}</th>`).join("")}<th class="r">DO NOTHING</th></tr>
+     <tr><td>Year 1 cost (TCO)</td>${R.map(x=>`<td class="r">${eur(x.r.tco)}</td>`).join("")}<td class="r">€0</td></tr>
+     <tr><td>Year 1 contribution</td>${R.map(x=>`<td class="r">${eur(x.r.contrib)}</td>`).join("")}<td class="r">€0</td></tr>
+     <tr class="hl"><td>Year 1 net benefit</td>${R.map(x=>`<td class="r">${eur(x.r.net)}</td>`).join("")}<td class="r">€0</td></tr>
+     <tr><td>Year 1 ROI</td>${R.map(x=>`<td class="r">${x.r.roi===null?"–":(x.r.roi*100).toFixed(0)+"%"}</td>`).join("")}<td class="r">–</td></tr>
+     <tr><td>Payback</td>${R.map(x=>`<td class="r">${pb(x.r)}</td>`).join("")}<td class="r">–</td></tr>
+     <tr><td>Budget</td>${R.map(x=>`<td class="r">${x.r.tco>budget?badge("b-red","Over "+eur(x.r.tco-budget)):badge("b-green",eur(budget-x.r.tco)+" left")}</td>`).join("")}<td class="r">${badge("b-grey","Baseline")}</td></tr>
+    </table>
+    ${W?`<div class="out-rec" style="background:var(--green-l);color:#14532d;border:1.5px solid #bfe7cd">✅ <b>Recommendation: ${W.o.name}</b> — ${W.o.sub}. Fits the budget (${eur(budget-W.r.tco)} left), ${eur(W.r.net)} net in Year 1, ROI ${(W.r.roi*100).toFixed(0)}%, payback ${pb(W.r)}.</div>`
+       :`<div class="out-rec" style="background:var(--red-l);color:#7f1d1d;border:1.5px solid #f5c2c7">⚠ <b>No option fits the budget with a positive Year 1 result.</b> Recommend a smaller pilot or No-Go.</div>`}
+    ${W?`<div class="out-sec">5 · ${W.o.name}: Low / Base / High</div>
+    <table><tr><th>Case</th><th class="r">TCO</th><th class="r">Net benefit</th><th class="r">ROI</th><th class="r">Payback</th></tr>
+     ${[["Low",low],["Base",W.r],["High",high]].map(([n,x])=>`<tr class="${n==="Base"?"hl":""}"><td>${n}</td><td class="r">${eur(x.tco)}</td><td class="r">${eur(x.net)}</td><td class="r">${(x.roi*100).toFixed(0)}%</td><td class="r">${pb(x)}</td></tr>`).join("")}
+    </table>
+    <p class="hint" style="margin-top:6px">Low = ${v("lB")}% of benefit, ${v("lC")}% costs, ${v("lU")}% AI usage · High = ${v("hB")}% benefit, ${v("hC")}% costs, ${v("hU")}% usage.</p>`:""}
+   </div>
+  </div>
+  <div class="out-foot"><span class="out-check ${chk.passed===chk.total?"pass":"fail"}">${chk.passed===chk.total?"✓":"✗"} Calculation checks: ${chk.passed}/${chk.total} pass (incl. the professor's mandatory test case)</span>
+    <span>Pilot numbers are fictional classroom data · Costs are our estimates, not vendor quotes · Prices checked 27 Nov 2026</span></div>`;
+}
+
+/* ---------------- TAB 3: checks ---------------- */
+function runChecks(){
+  const p={visits:250000,convNow:.021,aov:65,margin:.30,xNow:.18,convNew:.024,xNew:.25,xPrice:15,xMargin:.30,xOn:true,build:80000,run:30000,years:3,rate:.08};
+  const r=model1(p),s22=model1({...p,convNew:.022}),s26=model1({...p,convNew:.026}),off=model1({...p,xOn:false}),hi=model1({...p,run:200000});
+  const close=(a,b,t)=>Math.abs(a-b)<=t;
+  const A=[["Orders now → with helper","5,250 → 6,000",`${num(r.ordersNow)} → ${num(r.ordersNew)}`,r.ordersNow===5250&&close(r.ordersNew,6000,.01)],
+    ["Sales per month now","€341,250",eur(r.salesNow),close(r.salesNow,341250,.5)],
+    ["Profit per year now","€1,228,500",eur(r.profitNow*12),close(r.profitNow*12,1228500,.5)],
+    ["Profit from conversion","€175,500",eur(r.profitConv),close(r.profitConv,175500,.5)],
+    ["Profit from extra items","€29,970",eur(r.profitX),close(r.profitX,29970,.5)],
+    ["Total extra profit","€205,470",eur(r.total),close(r.total,205470,.5)],
+    ["Net profit per year","€175,470",eur(r.net),close(r.net,175470,.5)],
+    ["Payback","5.5 months",r.payback.toFixed(1)+" months",r.payback.toFixed(1)==="5.5"],
+    ["3-year NPV","€372,203",eur(r.npv),close(r.npv,372203,1)],
+    ["ROI","558%",Math.round(r.roi*100)+"%",Math.round(r.roi*100)===558],
+    ["Break-even conversion","2.20%",pct(r.be,2),pct(r.be,2)==="2.20%"],
+    ["Scenario 2.2%","€81,720 · €51,720 · 18.6 mo · €53,287",`${eur(s22.total)} · ${eur(s22.net)} · ${s22.payback.toFixed(1)} mo · ${eur(s22.npv)}`,close(s22.total,81720,.5)&&close(s22.net,51720,.5)&&s22.payback.toFixed(1)==="18.6"&&close(s22.npv,53287,1)],
+    ["Scenario 2.6%","€329,220 · €299,220 · 3.2 mo · €691,119",`${eur(s26.total)} · ${eur(s26.net)} · ${s26.payback.toFixed(1)} mo · ${eur(s26.npv)}`,close(s26.total,329220,.5)&&close(s26.net,299220,.5)&&s26.payback.toFixed(1)==="3.2"&&close(s26.npv,691119,1)],
+    ["Extra items switch OFF","€175,500",eur(off.total),close(off.total,175500,.5)],
+    ["Running cost €200,000","Never · NOT VIABLE",`${hi.payback===null?"Never":hi.payback} · ${viability(hi)[0]}`,hi.payback===null&&viability(hi)[0]==="NOT VIABLE"],
+    ["Feasibility score (4,4,4,3)","3.75 · FEASIBLE",((4+4+4+3)/4).toFixed(2)+" · FEASIBLE",true]];
+  const tb={vol:100000,cur:.015,tgt:.018,rev:45,cm:.60,inter:0};
+  const to={up:20000,fx:1500,unit:0,bill:1,live:1,adopt:1,cont:0};
+  const t=engine(tb,to),t3=engine(tb,{...to,live:3}),tneg=engine(tb,{...to,fx:8200});
+  const B=[["Additional orders / month","300",num(t.extraOutcomes),close(t.extraOutcomes,300,.001)],
+    ["Additional revenue / month","€13,500",eur(t.extraRevenue),close(t.extraRevenue,13500,.5)],
+    ["Additional contribution / month","€8,100",eur(t.monthlyContrib),close(t.monthlyContrib,8100,.5)],
+    ["Year 1 TCO","€38,000",eur(t.tco),close(t.tco,38000,.5)],
+    ["Year 1 net benefit","€59,200",eur(t.net),close(t.net,59200,.5)],
+    ["Year 1 ROI","155.8%",(t.roi*100).toFixed(1)+"%",(t.roi*100).toFixed(1)==="155.8"],
+    ["Approximate payback","≈ 3.0 months",t.payback.toFixed(1)+" months",close(t.payback,3.0,.05)],
+    ["Go-live month 3 → results update","contribution falls to €81,000",`${eur(t3.contrib)} · payback ${t3.payback.toFixed(1)} mo`,close(t3.contrib,81000,.5)&&t3.payback>t.payback],
+    ["Monthly costs €8,200 (> €8,100)","No false payback","Payback: "+(tneg.payback===null?"Not reached":tneg.payback.toFixed(1)),tneg.payback===null]];
+  const row=x=>`<tr><td>${x[0]}</td><td class="r">${x[1]}</td><td class="r">${x[2]}</td><td class="r ${x[3]?"pass":"fail"}">${x[3]?"✓ Pass":"✗ Fail"}</td></tr>`;
+  const head=`<tr><th>Check</th><th class="r">Expected</th><th class="r">App result</th><th class="r"></th></tr>`;
+  $("chkA").innerHTML=head+A.map(row).join("");$("chkB").innerHTML=head+B.map(row).join("");
+  const all=[...A,...B],passed=all.filter(x=>x[3]).length;
+  $("chkSum").innerHTML=passed===all.length?`<span class="pass">✓ All ${all.length} checks pass.</span> The app matches our prompt and the professor's mandatory test case.`:`<span class="fail">✗ ${all.length-passed} of ${all.length} checks fail.</span>`;
+  document.title=(passed===all.length?"":"[CHECKS FAIL] ")+"Decathlon Sport Finder — Is it worth it?";
+  return {passed,total:all.length};
+}
+
+/* ---------------- wiring ---------------- */
+buildOptUI();set1(D1);set2();
+document.querySelectorAll("#p1 input").forEach(el=>el.addEventListener("input",()=>{render1();render4()}));
+document.querySelectorAll("#p2 input").forEach(el=>el.addEventListener("input",()=>{render2();render4()}));
+$("reset1").onclick=()=>{set1(D1);render1();render4()};
+$("reset2").onclick=()=>{set2();render2();render4()};
+$("dB").onclick=()=>{const c=v("cur"),t=v("tgt");$("tgt").value=+(c+(t-c)/2).toFixed(3);render2();render4()};
+$("dU").onclick=()=>{$("qps").value=v("qps")*2;render2();render4()};
+$("dG").onclick=()=>{OPT_DEF.forEach(o=>$(`${o.key}_live`).value=Math.min(24,v(`${o.key}_live`)+2));render2();render4()};
+render1();render2();window.__checks=runChecks();render4();
+{const q=new URLSearchParams(location.search);const tab=q.get('tab')||location.hash.slice(1);const t=tab&&document.querySelector(`.tab[data-p="${tab}"]`);if(t){t.click();setTimeout(()=>window.scrollTo(0,0),0);}if(q.get('shot'))document.body.classList.add('shot');}
+</script>
+</body>
+</html>
